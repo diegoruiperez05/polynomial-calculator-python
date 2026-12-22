@@ -2,8 +2,6 @@
 
 A console calculator that adds, subtracts, multiplies, divides and evaluates polynomials. Every algorithm is written by hand in plain Python, without NumPy, SymPy or any other mathematics library.
 
-**Live demo:** not deployed yet.
-
 ![Web interface showing a polynomial division](docs/web-division.png)
 
 ## Academic context
@@ -45,7 +43,7 @@ Division satisfies $D(x) = d(x) \cdot q(x) + r(x)$, and the tests use this ident
 
 - Python 3.11 or later (the console application only uses the standard library)
 - pytest and GitHub Actions for automated tests
-- Streamlit for the web demo
+- Streamlit for the web interface
 
 ## Installation
 
@@ -131,7 +129,7 @@ The tests cover the algorithms, the text and LaTeX output, the console menu and 
 - **Algorithms separate from input and output.** The functions in `operaciones.py` receive and return lists, so the console, the web interface and the tests all run the same code.
 - **Leading zeros are removed before dividing.** Long division divides by the leading coefficient. The original program crashed when that coefficient was zero, for example with `0x^2 + x + 1`.
 - **Rounding residue is treated as zero.** With decimal coefficients, a subtraction that should give zero can leave something like `1e-17`. During division, two values that differ only at that level are considered equal.
-- **Web history stays in the visitor's session.** The demo never writes it to disk, so visitors cannot see each other's operations.
+- **Web history stays in the visitor's session.** The web interface never writes it to disk, so visitors cannot see each other's operations.
 
 ## Improvements made for this portfolio
 
